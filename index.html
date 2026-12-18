@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大仁科技大學智慧藥學產業發展中心 | Tajen University Smart Pharmacy Industry Development Center</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2b548a;
+      --accent: #0f766e;
+      --bg-white: #ffffff;
+      --bg-soft: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      color: var(--text-main);
+      line-height: 1.7;
+      background-color: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .site-brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+    .brand-zh {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    .brand-en {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    /* 分頁控制 */
+    main {
+      flex: 1;
+    }
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* 區塊共用樣式 */
+    .section-block {
+      padding: 56px 20px;
+    }
+    .section-block.white {
+      background-color: var(--bg-white);
+    }
+    .section-block.soft {
+      background-color: var(--bg-soft);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+    /* Hero 區塊 */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b548a 60%, #0f766e 100%);
+      color: #ffffff;
+      padding: 72px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.15rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .hero-en {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .hero-slogan {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #99f6e4;
+      margin-bottom: 6px;
+    }
+    .hero-slogan-en {
+      font-size: 0.95rem;
+      font-style: italic;
+      opacity: 0.88;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    /* 卡片網格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      margin-right: 6px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    /* 核心實力數字卡 */
+    .strength-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .strength-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .strength-card h4 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .strength-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    /* 痛點列表 */
+    .pain-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .pain-list {
+      margin: 12px 0 16px 20px;
+      font-size: 0.95rem;
+    }
+    .pain-list li {
+      margin-bottom: 6px;
+    }
+    /* 團隊成員 */
+    .member-group-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 28px 0 14px;
+    }
+    .member-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .member-info h4 {
+      font-size: 1.12rem;
+      color: var(--text-main);
+    }
+    .member-role {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .member-desc {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+    .member-desc-en {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    /* 論文、專利、媒體列表 */
+    .sub-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sub-tab-btn {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .pub-list {
+      list-style: none;
+    }
+    .pub-item {
+      background: var(--bg-white);
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      border-radius: 0 8px 8px 0;
+    }
+    .pub-item.patent-item {
+      border-left-color: var(--accent);
+    }
+    .pub-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+    .pub-authors {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 4px 0;
+    }
+    .pub-venue {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 6px;
+      font-size: 0.78rem;
+      color: var(--primary);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .status-pill.award {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #fde68a;
+    }
+    .status-pill.patent {
+      color: #0f766e;
+      background: #ccfbf1;
+      border-color: #99f6e4;
+    }
+    .simple-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .simple-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .badge {
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn-link {
+      display: inline-block;
+      font-size: 0.84rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 12px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .btn-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    /* CTA 區塊 */
+    .cta-banner {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .cta-banner h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+    .cta-banner p {
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+    /* 聯絡卡片 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .contact-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .contact-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .contact-value {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    footer strong {
+      color: #e2e8f0;
+    }
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 10px;
+      }
+      nav ul.open {
+        display: flex;
+      }
+      .member-card {
+        flex-direction: column;
+      }
+      .hero h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a class="site-brand" onclick="switchPage('home')">
+        <span class="brand-zh">大仁科技大學智慧藥學產業發展中心</span>
+        <span class="brand-en">AI Pharmacy Lab｜AI 藥學實驗室</span>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="開啟選單">☰</button>
+      <nav>
+        <ul id="nav-menu">
+          <li><a data-page="home" class="active" onclick="switchPage('home')">首頁</a></li>
+          <li><a data-page="about" onclick="switchPage('about')">關於中心</a></li>
+          <li><a data-page="research" onclick="switchPage('research')">研究方向</a></li>
+          <li><a data-page="members" onclick="switchPage('members')">團隊成員</a></li>
+          <li><a data-page="projects-media" onclick="switchPage('projects-media')">專題與媒體</a></li>
+          <li><a data-page="cooperation" onclick="switchPage('cooperation')">產學合作</a></li>
+          <li><a data-page="contact" onclick="switchPage('contact')">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. 首頁 (HOME) ==================== -->
+    <div id="page-home" class="page-view active">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-badge">Established in 2025｜核心實驗室：AI Pharmacy Lab（AI 藥學實驗室）</div>
+          <h1>大仁科技大學智慧藥學產業發展中心</h1>
+          <div class="hero-en">Tajen University Smart Pharmacy Industry Development Center</div>
+          <div class="hero-slogan">以人工智慧，守護每一次用藥安全</div>
+          <div class="hero-slogan-en">Where Artificial Intelligence Safeguards Every Dose</div>
+          <div class="hero-actions">
+            <a class="btn-primary" onclick="switchPage('cooperation')">產學合作洽談</a>
+            <a class="btn-outline-light" onclick="switchPage('about')">關於中心</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">中心簡介摘要</h2>
+          <p class="section-subtitle" style="margin-bottom: 12px;">
+            大仁科技大學智慧藥學產業發展中心成立於 2025 年，為校級跨領域整合平台，結合 AI、XR、MR、UI/UX、人因工程與臨床藥學。
+            其中 <strong>AI Pharmacy Lab（AI 藥學實驗室）</strong> 為本中心核心實驗室，專注於 AI 驅動之用藥安全與藥學照護系統研發。
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block soft">
+        <div class="container">
+          <h2 class="section-title">研究方向預覽</h2>
+          <p class="section-subtitle">聚焦四大智慧藥學與用藥安全創新領域</p>
+          <div class="grid-2" id="home-research-grid"></div>
+        </div>
+      </section>
+
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">六大核心實力</h2>
+          <p class="section-subtitle">Core Strengths &amp; Capabilities</p>
+          <div class="grid-3">
+            <div class="strength-card">
+              <div class="strength-num">01</div>
+              <h4>中心 × 實驗室整合架構</h4>
+              <span>Center-Lab Integrated Structure</span>
+            </div>
+            <div class="strength-card">
+              <div class="strength-num">02</div>
+              <h4>深厚臨床底蘊</h4>
+              <span>Strong Clinical Foundation</span>
+            </div>
+            <div class="strength-card">
+              <div class="strength-num">03</div>
+              <h4>AI 與藥事流程深度整合</h4>
+              <span>AI-Pharmacy Workflow Integration</span>
+            </div>
+            <div class="strength-card">
+              <div class="strength-num">04</div>
+              <h4>人因工程與 UI/UX 專業</h4>
+              <span>Human Factors &amp; UI/UX Expertise</span>
+            </div>
+            <div class="strength-card">
+              <div class="strength-num">05</div>
+              <h4>實證導向驗證</h4>
+              <span>Evidence-Based Validation</span>
+            </div>
+            <div class="strength-card">
+              <div class="strength-num">06</div>
+              <h4>專利實證研發</h4>
+              <span>Patent-Proven Innovation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block soft">
+        <div class="container">
+          <div class="cta-banner">
+            <h3>共同推動智慧藥學與臨床用藥安全創新</h3>
+            <p>歡迎醫療機構、生技醫藥企業與研究團隊與大仁科技大學智慧藥學產業發展中心洽談技術移轉、共同研發、場域驗證與人才培育合作。</p>
+            <a class="btn-primary" onclick="switchPage('cooperation')">前往產學合作</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. 關於中心 (ABOUT) ==================== -->
+    <div id="page-about" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">關於中心</h2>
+          <p class="section-subtitle">Tajen University Smart Pharmacy Industry Development Center</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>中心簡介與核心實驗室</h3>
+              <p>
+                大仁科技大學智慧藥學產業發展中心成立於 2025 年，為校級跨領域整合平台，結合 AI、XR、MR、UI/UX、人因工程與臨床藥學。
+                其中 <strong>AI Pharmacy Lab（AI 藥學實驗室）</strong> 為本中心核心實驗室，專注於 AI 驅動之用藥安全與藥學照護系統研發。
+              </p>
+            </div>
+            <div class="card">
+              <h3>願景 Vision</h3>
+              <p><strong>成為亞洲具指標性的智慧藥學與用藥安全創新中心。</strong></p>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
+                To become a leading smart pharmacy and medication safety innovation hub in Asia.
+              </p>
+            </div>
+          </div>
+
+          <div class="pain-box">
+            <h3 style="color: var(--primary); margin-bottom: 6px;">臨床導向的研究理念（Clinically Driven Research Philosophy）</h3>
+            <p style="font-size: 0.94rem;">AI Pharmacy Lab 的研究核心，不是單純「科技導入醫療」，而是從臨床第一線的真實痛點出發，包括：</p>
+            <ul class="pain-list">
+              <li>高風險藥品與癌症藥品調配錯誤風險</li>
+              <li>裸錠、單一劑量與藥品外觀相似所造成的辨識問題</li>
+              <li>藥師與護理人員在高壓環境下的人因限制</li>
+              <li>病人對用藥指示理解不足、依從性不佳</li>
+              <li>傳統藥事流程缺乏智慧化與決策支援</li>
+            </ul>
+            <p style="font-size: 0.94rem; font-weight: 600; color: var(--accent);">
+              實驗室所發展的 AI 系統，必須通過臨床情境驗證（POC），並能真正融入藥局、病房與教學現場，這也是 AI Pharmacy Lab 與一般研究實驗室最大的差異。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block soft">
+        <div class="container">
+          <h2 class="section-title">創辦人與核心領導</h2>
+          <p class="section-subtitle">Founders &amp; Leadership</p>
+
+          <div class="member-card">
+            <div class="avatar">李</div>
+            <div class="member-info">
+              <h4>李建立 博士 (Dr. Eric Kin-Lap Lee)</h4>
+              <div class="member-role">創辦人與主持人｜Founder &amp; Director</div>
+              <div class="member-desc">
+                大仁科技大學智慧藥學產業發展中心暨 AI Pharmacy Lab 創辦人與主持人。曾任高雄榮民總醫院藥學部主任，具 32 年醫學中心臨床藥事與管理經驗，長期站在醫療決策與用藥安全第一線。曾赴美國明尼蘇達大學（Minnesota University）接受 Pharmaceutical Care（藥事照護）專業訓練，並將病人為中心之藥學照護理念實際導入台灣臨床藥事服務。學術訓練橫跨藥物動力學、企業管理與資訊管理，取得高雄醫學大學藥學博士。
+              </div>
+              <div class="member-desc-en">
+                Founder and Director of the Smart Pharmacy Industry Development Center and AI Pharmacy Lab at Tajen University. Former Director of the Department of Pharmacy at Kaohsiung Veterans General Hospital with 32 years of clinical pharmacy and hospital management experience.
+              </div>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="avatar">林</div>
+            <div class="member-info">
+              <h4>林佩怡 助理教授級專業技術人員 (Pei-Yi Lin, BPharm, MSc, RPh)</h4>
+              <div class="member-role">共同創辦人暨 AI 系統負責人｜Co-Founder &amp; AI Systems Lead, AI Pharmacy Lab (Assistant Professor-level Professional Technician)</div>
+              <div class="member-desc">
+                具備橫跨資訊管理、人工智慧與臨床藥學的跨領域背景，專長於將先進的 AI 技術轉化為可實際導入臨床的智慧藥事系統。對藥局與醫療現場的實際作業流程具有深刻理解，能精準掌握藥師與醫療專業人員在高壓臨床環境中所面臨的操作挑戰與實務需求。
+              </div>
+              <div class="member-desc-en">
+                With an interdisciplinary background spanning information management, artificial intelligence, and clinical pharmacy, she specializes in translating advanced AI technologies into clinically deployable smart pharmacy systems.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 3. 研究方向 (RESEARCH) ==================== -->
+    <div id="page-research" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">研究方向</h2>
+          <p class="section-subtitle">結合臨床藥學實務、人工智慧、延展實境與人因工程</p>
+          <div class="grid-2" id="research-list-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 4. 團隊成員 (MEMBERS) ==================== -->
+    <div id="page-members" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">團隊成員</h2>
+          <p class="section-subtitle">中心主持人、核心領導、研究生與參與同學</p>
+
+          <h3 class="member-group-title">主持人與核心領導</h3>
+          <div class="member-card">
+            <div class="avatar">李</div>
+            <div class="member-info">
+              <h4>李建立 博士 (Dr. Eric Kin-Lap Lee)</h4>
+              <div class="member-role">創辦人與主持人｜Founder &amp; Director</div>
+              <div class="member-desc">高雄醫學大學藥學博士｜高雄榮民總醫院藥學部前主任（32 年臨床藥事與管理經驗）</div>
+            </div>
+          </div>
+          <div class="member-card">
+            <div class="avatar">林</div>
+            <div class="member-info">
+              <h4>林佩怡 助理教授級專業技術人員 (Pei-Yi Lin)</h4>
+              <div class="member-role">共同創辦人暨 AI 系統負責人｜Assistant Professor-level Professional Technician</div>
+              <div class="member-desc">辦公室：U306｜分機：1867｜Email：peiyi1980@tajen.edu.tw｜專長：醫院藥學、調劑學、智慧醫療藥事服務</div>
+            </div>
+          </div>
+
+          <h3 class="member-group-title">研究生</h3>
+          <div class="grid-3" id="grad-students-grid"></div>
+
+          <h3 class="member-group-title">參與同學</h3>
+          <div class="grid-3" id="undergrad-students-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 5. 專題與媒體 (PROJECTS & MEDIA) ==================== -->
+    <div id="page-projects-media" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">專題與媒體</h2>
+          <p class="section-subtitle">學術論文、中華民國專利、媒體專訪與活動紀錄</p>
+
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="filterMedia('all', this)">全部</button>
+            <button class="sub-tab-btn" onclick="filterMedia('論文', this)">研討會論文</button>
+            <button class="sub-tab-btn" onclick="filterMedia('專利', this)">專利成果</button>
+            <button class="sub-tab-btn" onclick="filterMedia('媒體', this)">媒體與專訪</button>
+            <button class="sub-tab-btn" onclick="filterMedia('活動', this)">研討會／競賽／參訪／研究室活動</button>
+          </div>
+
+          <div id="projects-media-container"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 6. 產學合作 (COOPERATION) ==================== -->
+    <div id="page-cooperation" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">產學合作</h2>
+          <p class="section-subtitle">歡迎醫療機構、企業與研究單位攜手合作</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>技術移轉</h3>
+              <p>提供智慧藥事辨識、住院單一劑量調劑管理及自動化藥櫃等具專利實證之研發成果技術移轉。</p>
+            </div>
+            <div class="card">
+              <h3>共同研發</h3>
+              <p>結合醫院臨床需求與 AI、XR/MR、UI/UX 開發能量，共同進行智慧醫療與用藥安全系統研發。</p>
+            </div>
+            <div class="card">
+              <h3>場域驗證（POC）</h3>
+              <p>透過人因工程評估與臨床情境驗證（Proof of Concept），協助新系統實際導入藥局、病房與教學場域。</p>
+            </div>
+            <div class="card">
+              <h3>人才培育</h3>
+              <p>推動專題實作、競賽指導、企業參訪與臨床藥學實習，培育具備 AI 與臨床素養的跨域藥事人才。</p>
+            </div>
+          </div>
+          <div class="pain-box" style="margin-top: 28px;">
+            <h3 style="color: var(--primary); margin-bottom: 8px;">洽談窗口</h3>
+            <p style="font-size: 0.95rem;">
+              <strong>聯絡人：</strong>林佩怡 助理教授級專業技術人員<br />
+              <strong>辦公室：</strong>U306（分機 1867）<br />
+              <strong>Email：</strong>peiyi1980@tajen.edu.tw
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 7. 聯絡我們 (CONTACT) ==================== -->
+    <div id="page-contact" class="page-view">
+      <section class="section-block white">
+        <div class="container">
+          <h2 class="section-title">聯絡我們</h2>
+          <p class="section-subtitle">大仁科技大學智慧藥學產業發展中心｜AI Pharmacy Lab</p>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="contact-label">聯絡人</div>
+              <div class="contact-value">林佩怡 助理教授級專業技術人員</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">peiyi1980@tajen.edu.tw</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">聯絡電話／分機</div>
+              <div class="contact-value">分機 1867（辦公室 U306）</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">中心位置</div>
+              <div class="contact-value">大仁科技大學（Tajen University）</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      <strong>大仁科技大學智慧藥學產業發展中心｜Tajen University Smart Pharmacy Industry Development Center</strong><br />
+      Core Laboratory: AI Pharmacy Lab（AI 藥學實驗室）｜Email: peiyi1980@tajen.edu.tw｜分機: 1867（U306）<br />
+      &copy; 2026 大仁科技大學智慧藥學產業發展中心. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       可擴充資料區：後續只需在這裡複製貼上物件，畫面就會自動更新！
+       ===================================================================== */
+
+    // 1. 研究方向
+    const researchAreas = [
+      {
+        title: "AI 智慧藥事服務",
+        desc: "運用人工智慧與臨床決策支援系統，解決傳統藥事流程缺乏智慧化整合之痛點，協助病人提升用藥理解與依從性。",
+        tags: ["AI 臨床決策", "藥事照護"]
+      },
+      {
+        title: "XR 藥學教育與 OSCE",
+        desc: "導入延展實境（XR/MR）技術於客觀結構式臨床測驗（OSCE）與藥學臨床教學，強化學生實務操作與臨場應變能力。",
+        tags: ["XR / MR", "OSCE 教學"]
+      },
+      {
+        title: "智慧調劑與用藥安全",
+        desc: "針對高風險與癌症藥品調配、裸錠與外觀相似藥品辨識、單一劑量（UD）運送管理及自動調劑藥櫃（ADC）進行系統研發。",
+        tags: ["用藥安全", "自動化調劑"]
+      },
+      {
+        title: "人因工程與使用者體驗",
+        desc: "從藥師與護理人員在高壓臨床環境下的人因限制出發，結合 UI/UX 設計與臨床情境驗證（POC），打造真正好用的系統。",
+        tags: ["人因工程", "UI/UX"]
+      }
+    ];
+
+    // 2. 研究生（複製大括號區塊即可新增）
+    const gradStudents = [
+      // 範例格式（複製並修改即可新增）：
+      // { name: "王小明", dept: "藥學系碩士班一年級", topic: "AI 藥品影像辨識", photo: "" }
+    ];
+
+    // 3. 參與同學（複製大括號區塊即可新增；photo 留空則自動顯示姓氏頭像）
+    const undergradStudents = [
+      { name: "莊云行", dept: "臨床藥學組", topic: "網站維護與系統開發", photo: "" }
+      // 範例格式：
+      // { name: "陳小華", dept: "藥學系四年級", topic: "XR OSCE 模擬教材開發", photo: "" }
+    ];
+
+    // 4. 專題、論文、專利與媒體（category 可填：論文 / 專利 / 媒體 / 活動）
+    const projectsAndMedia = [
+      {
+        category: "論文",
+        date: "2024",
+        title: "Extended Reality into Objective Structured Clinical Examination (OSCE) with Human Factors Perspective",
+        meta: "Pei-Yi Lin (林佩怡)*｜AmI&E 2024, Nagoya, Japan.",
+        badge: "Conference Oral Presentation",
+        link: ""
+      },
+      {
+        category: "論文",
+        date: "2022",
+        title: "Changes of pharmaceutical care in medical institutions under the epidemic",
+        meta: "Pei-Yi Lin (林佩怡)*｜AmI&E 2022, Kaohsiung, Taiwan.",
+        badge: "Conference Oral Presentation",
+        link: ""
+      },
+      {
+        category: "論文",
+        date: "2022",
+        title: "How we design and implement an Automated Dispensing Cabinet to improve the drug delivery system in an intensive care unit?",
+        meta: "Pei-Yi Lin (林佩怡)*｜AHFE 2022, New York, USA.",
+        badge: "Conference Oral Presentation",
+        link: ""
+      },
+      {
+        category: "論文",
+        date: "2021",
+        title: "以智慧創新手法提升前區加護病房緊急用藥傳送時效",
+        meta: "林佩怡*｜2021 中國工業工程學會年會暨學術研討會",
+        badge: "智慧醫療與醫務管理類最佳論文獎",
+        isAward: true,
+        link: ""
+      },
+      {
+        category: "專利",
+        date: "2023",
+        title: "科技辨識管理癌症藥品調配裝置",
+        meta: "發明人／創作人：林佩怡｜中華民國專利證書 新型第M647277號",
+        badge: "新型專利 M647277",
+        link: ""
+      },
+      {
+        category: "專利",
+        date: "2023",
+        title: "住院單一劑量調劑運送管理系統",
+        meta: "發明人／創作人：林佩怡｜中華民國專利證書 新型第M645551號",
+        badge: "新型專利 M645551",
+        link: ""
+      },
+      {
+        category: "專利",
+        date: "2022",
+        title: "住院處方的配藥裝置及配藥方法",
+        meta: "發明人／創作人：林佩怡｜中華民國專利證書 發明第I765377號",
+        badge: "發明專利 I765377",
+        link: ""
+      },
+      {
+        category: "專利",
+        date: "2021",
+        title: "住院處方的配藥裝置",
+        meta: "發明人／創作人：林佩怡｜中華民國專利證書 新型第M608514號",
+        badge: "新型專利 M608514",
+        link: ""
+      },
+      {
+        category: "媒體",
+        date: "2024-12",
+        title: "醫藥大小事 Podcast 第93集｜林佩怡老師專訪",
+        meta: "受訪頻道：凱文藥師 Kelvin｜分享藥學職涯轉變、產學育成與國際合作業務經驗，以及智慧藥學教育新趨勢。",
+        badge: "學術採訪",
+        link: "https://www.youtube.com/watch?v=qWfqJazrLcY",
+        linkText: "觀看影片"
+      },
+      {
+        category: "媒體",
+        date: "2024-12",
+        title: "跳出舒適圈的藥師告白：從癌症藥局到國際招生主管｜醫藥大小事 EP93",
+        meta: "探討從醫學中心臨床藥師轉戰學界、推動產學育成與智慧醫療藥事創新實作，並分享 AI 應用與跨領域職涯建議。",
+        badge: "創業暨產業實作",
+        link: "https://www.youtube.com/watch?v=3aRYHF4oChM",
+        linkText: "觀看完整專訪"
+      },
+      {
+        category: "活動",
+        date: "校園活動",
+        title: "大仁科技大學藥學系｜校園活動與實驗室花絮",
+        meta: "藥學系教學日常、專題指導與校園活動精彩片段紀錄。",
+        badge: "Instagram Reels",
+        link: "https://www.instagram.com/reel/DSChZqjEQ1z/",
+        linkText: "觀看短影音"
+      }
+      // 新增活動紀錄範例（複製貼上即可）：
+      // { category: "活動", date: "2026-05", title: "活動名稱", meta: "簡短成果說明", badge: "研討會 / 競賽 / 企業參訪", link: "", linkText: "查看成果" }
+    ];
+
+    /* =====================================================================
+       畫面渲染與分頁切換邏輯
+       ===================================================================== */
+
+    function renderResearch() {
+      const html = researchAreas.map(item => `
+        <div class="card">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div>${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      `).join("");
+      document.getElementById("home-research-grid").innerHTML = html;
+      document.getElementById("research-list-grid").innerHTML = html;
+    }
+
+    function renderMembers(list, containerId, emptyText) {
+      const el = document.getElementById(containerId);
+      if (list.length === 0) {
+        el.innerHTML = `<div class="card" style="color: var(--text-muted); font-size: 0.92rem;">${emptyText}</div>`;
+        return;
+      }
+      el.innerHTML = list.map(m => {
+        const avatarHtml = m.photo ? `<img src="${m.photo}" alt="${m.name}">` : m.name.charAt(0);
+        return `
+          <div class="member-card" style="margin-bottom: 0;">
+            <div class="avatar">${avatarHtml}</div>
+            <div class="member-info">
+              <h4>${m.name}</h4>
+              <div class="member-role">${m.dept}</div>
+              <div class="member-desc">負責研究項目：${m.topic}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProjectsMedia(filter = "all") {
+      const container = document.getElementById("projects-media-container");
+      const items = filter === "all" ? projectsAndMedia : projectsAndMedia.filter(i => i.category === filter);
+      container.innerHTML = items.map(item => {
+        const isPatent = item.category === "專利";
+        const isMediaOrAct = item.category === "媒體" || item.category === "活動";
+        if (isMediaOrAct) {
+          return `
+            <div class="simple-item" style="margin-bottom: 14px;">
+              <div style="flex: 1; min-width: 240px;">
+                <span class="badge">${item.date}｜${item.badge}</span>
+                <strong style="margin-left: 8px;">${item.title}</strong>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">${item.meta}</p>
+              </div>
+              ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-link">${item.linkText || "查看連結"}</a>` : ""}
+            </div>
+          `;
+        }
+        return `
+          <div class="pub-item ${isPatent ? "patent-item" : ""}">
+            <div class="pub-title">${item.title}</div>
+            <div class="pub-authors">${item.date}｜${item.meta}</div>
+            <span class="status-pill ${item.isAward ? "award" : ""} ${isPatent ? "patent" : ""}">${item.badge}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterMedia(category, btn) {
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjectsMedia(category);
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("#nav-menu a").forEach(a => {
+        a.classList.toggle("active", a.dataset.page === pageId);
+      });
+
+      document.getElementById("nav-menu").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", `#${pageId}`);
+    }
+
+    function toggleMenu() {
+      document.getElementById("nav-menu").classList.toggle("open");
+    }
+
+    // 初始化渲染
+    renderResearch();
+    renderMembers(gradStudents, "grad-students-grid", "（研究生名單可於程式碼 gradStudents 陣列中直接新增）");
+    renderMembers(undergradStudents, "undergrad-students-grid", "（參與同學名單可於程式碼 undergradStudents 陣列中直接新增）");
+    renderProjectsMedia("all");
+
+    // 支援網址 #hash 直接開啟指定分頁
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && document.getElementById(`page-${initialHash}`)) {
+      switchPage(initialHash);
+    }
+  </script>
+</body>
+</html>
