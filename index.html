@@ -355,6 +355,34 @@
       font-size: 1.2rem;
       flex-shrink: 0;
     }
+    .student-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .student-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .student-avatar-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .student-meta h4 {
+      margin-bottom: 2px;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+    .student-dept {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
     .member-info {
       width: 100%;
     }
@@ -774,7 +802,7 @@
     <section class="section-block white">
       <div class="container">
         <h2 class="section-title">團隊成員</h2>
-        <p class="section-subtitle">中心主持人、核心領導、研究生與參與同學</p>
+        <p class="section-subtitle">中心主持人、核心領導、研究生與參與同學（自動同步自團隊表單）</p>
 
         <h3 class="member-group-title">主持人與核心領導</h3>
         <div class="member-card">
@@ -806,16 +834,14 @@
         <h3 class="member-group-title">研究生</h3>
         <div class="grid-3" id="grad-students-grid">
           <div class="card">
-            <h4>研究生（待填入）</h4>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">研究主題：智慧藥事系統／AI 用藥安全</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">正在同步研究生資料...</p>
           </div>
         </div>
 
         <h3 class="member-group-title">參與同學</h3>
         <div class="grid-3" id="undergrad-students-grid">
           <div class="card">
-            <h4>專題生（待填入）</h4>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">參與內容：專題實作、人因工程評估</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">正在同步參與同學資料...</p>
           </div>
         </div>
       </div>
@@ -955,8 +981,10 @@
     <p>&copy; 2026 大仁科技大學智慧藥學產業發展中心｜AI Pharmacy Lab. All Rights Reserved.</p>
   </footer>
 
-  <!-- ==================== JavaScript 互動控制 ==================== -->
+  <!-- ==================== JavaScript 互動控制與表單自動同步 ==================== -->
   <script>
+    const LAB_MEMBERS_API = "https://script.google.com/macros/s/AKfycbxmM6KOAmlx86A6MZpQgCw1x1_MdbetI_IezjVlOO1pggYh39IZQlTFFOvf3O6drO7ebA/exec";
+
     const researchTopics = [
       {
         title: "醫院藥學與臨床藥事照護",
@@ -992,6 +1020,72 @@
       const listGrid = document.getElementById("research-list-grid");
       if (homeGrid) homeGrid.innerHTML = html;
       if (listGrid) listGrid.innerHTML = html;
+    }
+
+    function createStudentCardHtml(m) {
+      const initial = m.name ? m.name.charAt(0) : "員";
+      const avatarHtml = m.photoUrl
+        ? `<img src="${m.photoUrl}" alt="${m.name}" class="student-avatar-img" onerror="this.outerHTML='<div class=\\'avatar\\'>${initial}</div>'">`
+        : `<div class="avatar">${initial}</div>`;
+
+      const safeLink = m.link
+        ? (m.link.startsWith("http") ? m.link : "https://" + m.link)
+        : "";
+
+      return `
+        <div class="card student-card">
+          <div class="student-header">
+            ${avatarHtml}
+            <div class="student-meta">
+              <h4>${m.name}</h4>
+              ${m.dept ? `<div class="student-dept">${m.dept}</div>` : ""}
+            </div>
+          </div>
+          ${m.topic ? `<p><strong>研究主題：</strong>${m.topic}</p>` : ""}
+          ${m.bio ? `<p style="color: var(--text-muted); font-size: 0.9rem;">${m.bio}</p>` : ""}
+          ${m.works ? `<p style="font-size: 0.88rem; color: var(--text-main);"><strong>成果／獎項：</strong>${m.works}</p>` : ""}
+          ${safeLink ? `
+            <div class="member-links" style="margin-top: auto;">
+              <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="btn-link">個人連結 →</a>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    async function loadLabMembers() {
+      const gradGrid = document.getElementById("grad-students-grid");
+      const undergradGrid = document.getElementById("undergrad-students-grid");
+
+      try {
+        const res = await fetch(LAB_MEMBERS_API);
+        const members = await res.json();
+
+        const gradList = [];
+        const undergradList = [];
+
+        (members || []).forEach(m => {
+          const role = String(m.role || "");
+          if (role.includes("研究") || role.includes("碩") || role.includes("博")) {
+            gradList.push(m);
+          } else {
+            undergradList.push(m);
+          }
+        });
+
+        gradGrid.innerHTML = gradList.length
+          ? gradList.map(createStudentCardHtml).join("")
+          : `<div class="card"><h4>目前尚無研究生資料</h4><p style="color: var(--text-muted); font-size: 0.9rem;">填寫表單並選擇「研究生」後將自動顯示於此。</p></div>`;
+
+        undergradGrid.innerHTML = undergradList.length
+          ? undergradList.map(createStudentCardHtml).join("")
+          : `<div class="card"><h4>目前尚無參與同學資料</h4><p style="color: var(--text-muted); font-size: 0.9rem;">填寫表單並選擇「參與同學」後將自動顯示於此。</p></div>`;
+
+      } catch (err) {
+        console.error("載入成員資料失敗：", err);
+        gradGrid.innerHTML = `<div class="card"><p style="color: #dc2626; font-size: 0.9rem;">無法載入最新成員資料，請稍後重新整理。</p></div>`;
+        undergradGrid.innerHTML = `<div class="card"><p style="color: #dc2626; font-size: 0.9rem;">無法載入最新成員資料，請稍後重新整理。</p></div>`;
+      }
     }
 
     function toggleMenu() {
@@ -1056,7 +1150,10 @@
       });
     }
 
-    document.addEventListener("DOMContentLoaded", renderResearch);
+    document.addEventListener("DOMContentLoaded", () => {
+      renderResearch();
+      loadLabMembers();
+    });
   </script>
 </body>
 </html>
