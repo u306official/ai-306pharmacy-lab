@@ -187,7 +187,7 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 32px;
+      margin-bottom: 12px;
     }
     .btn-primary {
       background: #ffffff;
@@ -333,6 +333,9 @@
       height: 100%;
       object-fit: cover;
     }
+    .member-info {
+      width: 100%;
+    }
     .member-info h4 {
       font-size: 1.12rem;
       color: var(--text-main);
@@ -352,6 +355,12 @@
       font-size: 0.86rem;
       color: var(--text-muted);
       margin-top: 6px;
+    }
+    .member-links {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     /* 論文、專利、媒體列表 */
     .sub-tabs {
@@ -374,9 +383,6 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
-    }
-    .pub-list {
-      list-style: none;
     }
     .pub-item {
       background: var(--bg-white);
@@ -401,11 +407,6 @@
       color: var(--text-muted);
       margin: 4px 0;
     }
-    .pub-venue {
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
     .status-pill {
       display: inline-block;
       margin-top: 8px;
@@ -428,12 +429,6 @@
       background: #ccfbf1;
       border-color: #99f6e4;
     }
-    .simple-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
     .simple-item {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -444,6 +439,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 14px;
     }
     .badge {
       font-size: 0.8rem;
@@ -704,13 +700,19 @@
           <div class="member-card">
             <div class="avatar">李</div>
             <div class="member-info">
-              <h4>李建立 博士 (Dr. Eric Kin-Lap Lee)</h4>
-              <div class="member-role">創辦人與主持人｜Founder &amp; Director</div>
+              <h4>李建立 博士 (Dr. Eric Kin-Lap Lee, RPh., BPharm., MSc., MBA., MIM., PhD.)</h4>
+              <div class="member-role">創辦人與主持人｜Founder &amp; Director（大仁科技大學藥學系／護理系系主任／國際專修部部長）</div>
               <div class="member-desc">
-                大仁科技大學智慧藥學產業發展中心暨 AI Pharmacy Lab 創辦人與主持人。曾任高雄榮民總醫院藥學部主任，具 32 年醫學中心臨床藥事與管理經驗，長期站在醫療決策與用藥安全第一線。曾赴美國明尼蘇達大學（Minnesota University）接受 Pharmaceutical Care（藥事照護）專業訓練，並將病人為中心之藥學照護理念實際導入台灣臨床藥事服務。學術訓練橫跨藥物動力學、企業管理與資訊管理，取得高雄醫學大學藥學博士。
+                大仁科技大學智慧藥學產業發展中心暨 AI Pharmacy Lab 創辦人與主持人。現任大仁科技大學藥健學院副教授、護理系系主任、國際專修部部長暨迦樂醫院藥學副院長。曾任高雄榮民總醫院藥學部部主任（32 年醫學中心臨床藥事與管理經驗），曾赴美國明尼蘇達大學（University of Minnesota）進修藥事照護與藥物經濟學。取得高雄醫學大學藥學博士、高科大資管碩士、英國鄧迪大學（University of Dundee）臨床藥理與企管雙碩士及國防醫學院藥學士；專長涵蓋醫院藥事管理、調劑學、藥物動力學、智慧醫療藥事研究與科技法律。
               </div>
               <div class="member-desc-en">
                 Founder and Director of the Smart Pharmacy Industry Development Center and AI Pharmacy Lab at Tajen University. Former Director of the Department of Pharmacy at Kaohsiung Veterans General Hospital with 32 years of clinical pharmacy and hospital management experience.
+              </div>
+              <div class="member-links">
+                <a href="https://u01.tajen.edu.tw/p/404-1037-102064.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" class="btn-link">藥學系教師介紹</a>
+                <a href="https://u05.tajen.edu.tw/p/405-1041-120160,c5736.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" class="btn-link">護理系主任介紹</a>
+                <a href="https://a29.tajen.edu.tw/p/412-1029-6199.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" class="btn-link">國際事務處成員</a>
+                <a href="https://www.nups.ntnu.edu.tw/lee-kin-lap" target="_blank" rel="noopener noreferrer" class="btn-link">傑出校友完整履歷</a>
               </div>
             </div>
           </div>
@@ -756,7 +758,11 @@
             <div class="member-info">
               <h4>李建立 博士 (Dr. Eric Kin-Lap Lee)</h4>
               <div class="member-role">創辦人與主持人｜Founder &amp; Director</div>
-              <div class="member-desc">高雄醫學大學藥學博士｜高雄榮民總醫院藥學部前主任（32 年臨床藥事與管理經驗）</div>
+              <div class="member-desc">大仁科技大學藥學系副教授／護理系系主任／國際專修部部長｜高雄榮民總醫院藥學部前主任（32 年臨床藥事與管理經驗）</div>
+              <div class="member-links">
+                <a href="https://u01.tajen.edu.tw/p/404-1037-102064.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" class="btn-link">藥學系介紹</a>
+                <a href="https://www.nups.ntnu.edu.tw/lee-kin-lap" target="_blank" rel="noopener noreferrer" class="btn-link">完整履歷與榮譽</a>
+              </div>
             </div>
           </div>
           <div class="member-card">
@@ -915,6 +921,24 @@
     // 4. 專題、論文、專利與媒體（category 可填：論文 / 專利 / 媒體 / 活動）
     const projectsAndMedia = [
       {
+        category: "媒體",
+        date: "2026-04",
+        title: "人工智慧助力藥事服務 光田綜合醫院與大仁科大簽署產學合作 MOU",
+        meta: "經濟日報報導｜由李建立博士與林佩怡助理教授共同創辦之智慧藥學產業發展中心，攜手光田綜合醫院推動多項臨床導向 AI 藥事應用。",
+        badge: "產學新聞",
+        link: "https://money.udn.com/money/story/5723/9463037",
+        linkText: "閱讀新聞"
+      },
+      {
+        category: "活動",
+        date: "2026-04",
+        title: "臺師大僑生先修部傑出校友專訪｜李建立博士",
+        meta: "收錄李建立博士完整現職、32 年醫學中心藥事管理經歷、國際發明競賽金獎與智慧醫療藥事創新成果。",
+        badge: "專訪紀錄",
+        link: "https://www.nups.ntnu.edu.tw/lee-kin-lap",
+        linkText: "查看專訪"
+      },
+      {
         category: "論文",
         date: "2024",
         title: "Extended Reality into Objective Structured Clinical Examination (OSCE) with Human Factors Perspective",
@@ -996,8 +1020,7 @@
         badge: "創業暨產業實作",
         link: "https://www.youtube.com/watch?v=3aRYHF4oChM",
         linkText: "觀看完整專訪"
-      },
-      
+      }
       // 新增活動紀錄範例（複製貼上即可）：
       // { category: "活動", date: "2026-05", title: "活動名稱", meta: "簡短成果說明", badge: "研討會 / 競賽 / 企業參訪", link: "", linkText: "查看成果" }
     ];
@@ -1047,7 +1070,7 @@
         const isMediaOrAct = item.category === "媒體" || item.category === "活動";
         if (isMediaOrAct) {
           return `
-            <div class="simple-item" style="margin-bottom: 14px;">
+            <div class="simple-item">
               <div style="flex: 1; min-width: 240px;">
                 <span class="badge">${item.date}｜${item.badge}</span>
                 <strong style="margin-left: 8px;">${item.title}</strong>
@@ -1093,8 +1116,8 @@
 
     // 初始化渲染
     renderResearch();
-    renderMembers(gradStudents, "grad-students-grid", "（研究生名單可於程式碼 gradStudents 陣列中直接新增）");
-    renderMembers(undergradStudents, "undergrad-students-grid", "（參與同學名單可於程式碼 undergradStudents 陣列中直接新增）");
+    renderMembers(gradStudents, "grad-students-grid", "名單整理更新中");
+    renderMembers(undergradStudents, "undergrad-students-grid", "名單整理更新中");
     renderProjectsMedia("all");
 
     // 支援網址 #hash 直接開啟指定分頁
