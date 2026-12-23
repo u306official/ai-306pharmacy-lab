@@ -426,6 +426,21 @@
       color: #ffffff;
     }
 
+    /* 活動照片牆 */
+    .activity-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .activity-photos img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
     /* 子頁籤（並列） */
     .sub-tabs {
       display: flex;
@@ -754,12 +769,10 @@
           <button id="btn-res-achievements" class="sub-tab-btn" onclick="switchResearchTab('achievements')">研究成果（專利、論文）</button>
         </div>
 
-        <!-- 分支一：研究方向 -->
         <div id="research-direction-panel">
           <div class="grid-2" id="research-list-grid"></div>
         </div>
 
-        <!-- 分支二：研究成果（專利、論文） -->
         <div id="research-achievements-panel" style="display: none;">
           <h3 class="member-group-title">中華民國專利 (Patents)</h3>
           <div class="card" style="margin-bottom: 14px;">
@@ -857,7 +870,7 @@
     <section class="section-block white">
       <div class="container">
         <h2 class="section-title">活動</h2>
-        <p class="section-subtitle">全部、團隊活動、競賽、研討會、媒體紀錄與學生發展</p>
+        <p class="section-subtitle">全部、團隊活動、競賽、研討會、媒體紀錄與學生發展（自動同步自活動表單）</p>
 
         <div class="sub-tabs">
           <button class="sub-tab-btn active" data-cat="all" onclick="filterActivity('all', this)">全部</button>
@@ -872,7 +885,7 @@
           <!-- 團隊活動 -->
           <div class="card activity-card" data-category="團隊活動" style="margin-bottom: 14px;">
             <h4>研究室例會、跨領域共學與團隊聚會</h4>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">記錄 AI Pharmacy Lab 成員日常討論、系統測試與團隊交流花絮（可隨時新增活動照片與紀錄）。</p>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">記錄 AI Pharmacy Lab 成員日常討論、系統測試與團隊交流花絮（可隨時透過表單新增活動照片與紀錄）。</p>
           </div>
 
           <!-- 競賽 -->
@@ -995,6 +1008,7 @@
   <!-- ==================== JavaScript 互動控制與表單自動同步 ==================== -->
   <script>
     const LAB_MEMBERS_API = "https://script.google.com/macros/s/AKfycbxmM6KOAmlx86A6MZpQgCw1x1_MdbetI_IezjVlOO1pggYh39IZQlTFFOvf3O6drO7ebA/exec";
+    const LAB_ACTIVITIES_API = "https://script.google.com/macros/s/AKfycbwNNqvpiekYHMvG5pUBKtqQI09dKi_vkUu_g2Ky2b2lG0e96mVvQUaWRkQxcBzvmg_OJg/exec";
 
     const researchTopics = [
       {
@@ -1019,12 +1033,20 @@
       }
     ];
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderResearch() {
       const html = researchTopics.map(item => `
         <div class="card">
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          ${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+          ${item.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
         </div>
       `).join("");
       const homeGrid = document.getElementById("home-research-grid");
@@ -1034,30 +1056,34 @@
     }
 
     function createStudentCardHtml(m) {
-      const initial = m.name ? m.name.charAt(0) : "員";
-      const avatarHtml = m.photoUrl
-        ? `<img src="${m.photoUrl}" alt="${m.name}" class="student-avatar-img" onerror="this.outerHTML='<div class=\\'avatar\\'>${initial}</div>'">`
-        : `<div class="avatar">${initial}</div>`;
+      const name = String(m.name || "");
+      const initial = name ? name.charAt(0) : "員";
+      const safePhoto = /^https?:\/\//i.test(m.photoUrl || "") ? m.photoUrl : "";
+      const avatarHtml = safePhoto
+        ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(name)}" class="student-avatar-img" onerror="this.outerHTML='<div class=\\'avatar\\'>${escapeHtml(initial)}</div>'">`
+        : `<div class="avatar">${escapeHtml(initial)}</div>`;
 
-      const safeLink = m.link
-        ? (m.link.startsWith("http") ? m.link : "https://" + m.link)
+      const rawLink = String(m.link || "").trim();
+      const normalizedLink = rawLink
+        ? (/^https?:\/\//i.test(rawLink) ? rawLink : "https://" + rawLink)
         : "";
+      const safeLink = /^https?:\/\//i.test(normalizedLink) ? normalizedLink : "";
 
       return `
         <div class="card student-card">
           <div class="student-header">
             ${avatarHtml}
             <div class="student-meta">
-              <h4>${m.name}</h4>
-              ${m.dept ? `<div class="student-dept">${m.dept}</div>` : ""}
+              <h4>${escapeHtml(name)}</h4>
+              ${m.dept ? `<div class="student-dept">${escapeHtml(m.dept)}</div>` : ""}
             </div>
           </div>
-          ${m.topic ? `<p><strong>研究主題：</strong>${m.topic}</p>` : ""}
-          ${m.bio ? `<p style="color: var(--text-muted); font-size: 0.9rem;">${m.bio}</p>` : ""}
-          ${m.works ? `<p style="font-size: 0.88rem; color: var(--text-main);"><strong>成果／獎項：</strong>${m.works}</p>` : ""}
+          ${m.topic ? `<p><strong>研究主題：</strong>${escapeHtml(m.topic)}</p>` : ""}
+          ${m.bio ? `<p style="color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(m.bio)}</p>` : ""}
+          ${m.works ? `<p style="font-size: 0.88rem; color: var(--text-main);"><strong>成果／獎項：</strong>${escapeHtml(m.works)}</p>` : ""}
           ${safeLink ? `
             <div class="member-links" style="margin-top: auto;">
-              <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="btn-link">個人連結 →</a>
+              <a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="btn-link">個人連結 →</a>
             </div>
           ` : ""}
         </div>
@@ -1096,6 +1122,50 @@
         console.error("載入成員資料失敗：", err);
         gradGrid.innerHTML = `<div class="card"><p style="color: #dc2626; font-size: 0.9rem;">無法載入最新成員資料，請稍後重新整理。</p></div>`;
         undergradGrid.innerHTML = `<div class="card"><p style="color: #dc2626; font-size: 0.9rem;">無法載入最新成員資料，請稍後重新整理。</p></div>`;
+      }
+    }
+
+    async function loadLabActivities() {
+      const container = document.getElementById("activities-container");
+      if (!container || !LAB_ACTIVITIES_API.startsWith("https://")) return;
+
+      try {
+        const res = await fetch(LAB_ACTIVITIES_API);
+        const items = await res.json();
+        if (!Array.isArray(items)) return;
+
+        const html = items.map(item => {
+          const cat = String(item.category || "團隊活動").trim();
+          const safeLink = /^https?:\/\//i.test(item.link || "") ? item.link : "";
+          const photos = Array.isArray(item.photoUrls)
+            ? item.photoUrls.filter(u => /^https?:\/\//i.test(u))
+            : [];
+
+          const photosHtml = photos.length
+            ? `<div class="activity-photos">${photos.map(u => `<img src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'">`).join("")}</div>`
+            : "";
+
+          return `
+            <div class="card activity-card dynamic-activity" data-category="${escapeHtml(cat)}" style="margin-bottom: 14px;">
+              <div style="font-size:0.82rem;color:var(--accent);font-weight:600;margin-bottom:4px;">
+                ${escapeHtml(cat)}${item.date ? "｜" + escapeHtml(item.date) : ""}
+              </div>
+              <h4>${escapeHtml(item.title)}</h4>
+              ${item.desc ? `<p style="color: var(--text-muted); font-size: 0.92rem; white-space: pre-line;">${escapeHtml(item.desc)}</p>` : ""}
+              ${photosHtml}
+              ${safeLink ? `<div class="member-links" style="margin-top: 10px;"><a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="btn-link">查看相關連結</a></div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".dynamic-activity").forEach(el => el.remove());
+        container.insertAdjacentHTML("afterbegin", html);
+
+        const activeBtn = document.querySelector("#page-projects-media .sub-tab-btn.active");
+        const currentCat = activeBtn ? activeBtn.getAttribute("data-cat") : "all";
+        filterActivity(currentCat, activeBtn);
+      } catch (err) {
+        console.error("載入活動資料失敗：", err);
       }
     }
 
@@ -1164,6 +1234,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderResearch();
       loadLabMembers();
+      loadLabActivities();
     });
   </script>
 </body>
