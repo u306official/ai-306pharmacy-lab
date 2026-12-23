@@ -426,12 +426,13 @@
       color: #ffffff;
     }
 
-    /* 子頁籤 */
+    /* 子頁籤（並列） */
     .sub-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 24px;
+      align-items: center;
     }
     .sub-tab-btn {
       background: var(--bg-soft);
@@ -443,6 +444,7 @@
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
     }
     .sub-tab-btn:hover,
     .sub-tab-btn.active {
@@ -553,6 +555,8 @@
           <li class="dropdown">
             <a href="javascript:void(0)" data-page="projects-media" onclick="openActivityTab('all')">活動 ▾</a>
             <ul class="dropdown-menu">
+              <li><a href="javascript:void(0)" onclick="openActivityTab('all')">全部</a></li>
+              <li><a href="javascript:void(0)" onclick="openActivityTab('團隊活動')">團隊活動</a></li>
               <li><a href="javascript:void(0)" onclick="openActivityTab('競賽')">競賽</a></li>
               <li><a href="javascript:void(0)" onclick="openActivityTab('研討會')">研討會</a></li>
               <li><a href="javascript:void(0)" onclick="openActivityTab('媒體紀錄')">媒體紀錄</a></li>
@@ -853,10 +857,11 @@
     <section class="section-block white">
       <div class="container">
         <h2 class="section-title">活動</h2>
-        <p class="section-subtitle">競賽、研討會、媒體紀錄與學生發展</p>
+        <p class="section-subtitle">全部、團隊活動、競賽、研討會、媒體紀錄與學生發展</p>
 
         <div class="sub-tabs">
           <button class="sub-tab-btn active" data-cat="all" onclick="filterActivity('all', this)">全部</button>
+          <button class="sub-tab-btn" data-cat="團隊活動" onclick="filterActivity('團隊活動', this)">團隊活動</button>
           <button class="sub-tab-btn" data-cat="競賽" onclick="filterActivity('競賽', this)">競賽</button>
           <button class="sub-tab-btn" data-cat="研討會" onclick="filterActivity('研討會', this)">研討會</button>
           <button class="sub-tab-btn" data-cat="媒體紀錄" onclick="filterActivity('媒體紀錄', this)">媒體紀錄</button>
@@ -864,6 +869,12 @@
         </div>
 
         <div id="activities-container">
+          <!-- 團隊活動 -->
+          <div class="card activity-card" data-category="團隊活動" style="margin-bottom: 14px;">
+            <h4>研究室例會、跨領域共學與團隊聚會</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">記錄 AI Pharmacy Lab 成員日常討論、系統測試與團隊交流花絮（可隨時新增活動照片與紀錄）。</p>
+          </div>
+
           <!-- 競賽 -->
           <div class="card activity-card" data-category="競賽" style="margin-bottom: 14px;">
             <h4>2021 中國工業工程學會年會暨學術研討會 — 智慧醫療與醫務管理類最佳論文獎</h4>
